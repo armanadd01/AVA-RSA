@@ -1,38 +1,131 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="AVA Rides - A ride-hailing application">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.firebase.com https://www.gstatic.com https://*.google.com https://*.google-analytics.com https://*.cloudfunctions.net https://*.amazonaws.com data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ava">
+  <meta name="apple-mobile-web-app-title" content="AVA Rides">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="theme-color" content="#2196F3">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>ava</title>
   <link rel="manifest" href="manifest.json">
+  <title>AVA Rides</title>
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-performance-compat.js"></script>
+  
+  <script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyD30XrRWSIrQNnnT289O0IBNztF_wiFGVo",
+      authDomain: "ava-rideshare.firebaseapp.com",
+      projectId: "ava-rideshare",
+      storageBucket: "ava-rideshare.appspot.com",
+      messagingSenderId: "320540081851",
+      appId: "1:320540081851:web:2633baf97f9c68294fb39e",
+      measurementId: "G-8XYXV345QN"
+    };
+
+    // Initialize Firebase
+    try {
+      // Initialize Firebase
+      const app = firebase.initializeApp(firebaseConfig);
+      
+      // Initialize services
+      const auth = firebase.auth();
+      const firestore = firebase.firestore();
+      const storage = firebase.storage();
+      const analytics = firebase.analytics();
+      const messaging = firebase.messaging();
+      const performance = firebase.performance();
+      
+      console.log('Firebase initialized successfully');
+    } catch (error) {
+      console.error('Firebase initialization error:', error);
+    }
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    
+    // Initialize Firebase Analytics
+    firebase.analytics();
+  </script>
 </head>
 <body>
+  <script>
+    // Service worker registration for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('flutter_service_worker.js', {
+          scope: '/',
+        });
+      });
+    }
+  </script>
+  
+  <!-- Flutter Web Entry Point -->
+  <script src="main.dart.js" type="application/javascript" defer></script>
   <script src="flutter_bootstrap.js" async></script>
+  
+  <!-- Loading Indicator -->
+  <div id="loading" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; display: flex; justify-content: center; align-items: center; z-index: 9999;">
+    <div style="text-align: center;">
+      <div style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+      <p>Loading AVA Rides...</p>
+    </div>
+  </div>
+  
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Hide the app content until Flutter is ready */
+    .flt-glass-pane {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    
+    /* Show the app content when Flutter is ready */
+    .flt-glass-pane.ready {
+      opacity: 1;
+    }
+  </style>
+  
+  <script>
+    // Hide loading screen when Flutter is ready
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var loading = document.getElementById('loading');
+        if (loading) {
+          loading.style.display = 'none';
+        }
+        var glassPane = document.querySelector('.flt-glass-pane');
+        if (glassPane) {
+          glassPane.classList.add('ready');
+        }
+      }, 500);
+    });
+  </script>
 </body>
 </html>

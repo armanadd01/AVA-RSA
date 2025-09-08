@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "320540081851",
+    "project_id": "ava-rideshare",
+    "storage_bucket": "ava-rideshare.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:320540081851:android:2633baf97f9c68294fb39e",
+        "android_client_info": {
+          "package_name": "com.avariders.ava"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAutvEY1AgzrfxtUmB3MFbKD27OaEGLx34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:320540081851:android:f6ed204c66c7ce404fb39e",
+        "android_client_info": {
+          "package_name": "com.example.ava"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAutvEY1AgzrfxtUmB3MFbKD27OaEGLx34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

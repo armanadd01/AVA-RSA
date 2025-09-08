@@ -1,35 +1,64 @@
 {
-    "name": "ava",
-    "short_name": "ava",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
-    "icons": [
-        {
-            "src": "icons/Icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/Icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/Icon-maskable-192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "maskable"
-        },
-        {
-            "src": "icons/Icon-maskable-512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "maskable"
-        }
-    ]
+  "name": "AVA Rides",
+  "short_name": "AVA Rides",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#2196F3",
+  "theme_color": "#2196F3",
+  "description": "Your reliable ride-hailing solution",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "scope": "/",
+  "id": "/",
+  "categories": ["transportation", "travel", "navigation"],
+  "screenshots": [],
+  "iarc_rating_id": "",
+  "shortcuts": [
+    {
+      "name": "Book a Ride",
+      "short_name": "Ride",
+      "description": "Book a new ride",
+      "url": "/book-ride",
+      "icons": [{ "src": "icons/ride-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ride History",
+      "short_name": "History",
+      "description": "View your ride history",
+      "url": "/ride-history",
+      "icons": [{ "src": "icons/history-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-any.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ],
+  "splash_pages": null,
+  "gcm_sender_id": "103953800507",
+  "gcm_user_visible_only": true
 }
